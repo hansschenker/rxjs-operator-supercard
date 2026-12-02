@@ -33,6 +33,8 @@ npm run preview
 
 GitHub Pages project base: `/rxjs-operator-supercard/`. To deploy under a different base, set `DOCS_BASE` (with leading and trailing slashes) before building. The expected Pages URL is `https://hansschenker.github.io/rxjs-operator-supercard/` once Pages is configured and a deployment succeeds.
 
+The deployment workflow is `.github/workflows/docs.yml`. In repository **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**, then run **Deploy Supercard documentation** from the Actions tab. Subsequent pushes to `main` rebuild and deploy the site. The site build checks run independently of the RxJS behavioral tests; their status remains separately tracked. No package lock existed at setup; commit the generated `package-lock.json` after the first successful local `npm install` to make subsequent deployments reproducible.
+
 ## Teaching model
 
 **RxJS = Algebra + Behavior + Execution**
