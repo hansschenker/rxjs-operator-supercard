@@ -30,7 +30,7 @@ Each bucket groups operators by primary teaching behavior, not an exclusive math
 
 | Bucket | Behavior family | Cards | Status |
 |---|---|---:|---|
-| 01 | Projection and selection | 5 | 4 authored; tests pending |
+| 01 | Projection and selection | 5 | 5/5 authored; tests pending |
 | 02 | State and history | 5 | Planned |
 | 03 | Take and skip | 8 | Planned |
 | 04 | Search and quantification | 9 | Planned |
@@ -47,7 +47,7 @@ Each bucket groups operators by primary teaching behavior, not an exclusive math
 | 15 | Lifetime, recovery and repetition | 10 | Planned |
 | 16 | Connection and sharing | 9 | Planned |
 | 17 | Observation and protocol | 5 | Planned |
-| | **Total** | **113** | **4 authored / 0 verified** |
+| | **Total** | **113** | **5 authored / 0 verified** |
 
 ### B01 — Projection and selection (5)
 
@@ -55,7 +55,7 @@ Projection functions, predicates and complementary routing.
 
 - [ ] [`map`](cards/B01-projection-selection/map/README.md) — canonical visual standard approved; tests pending
 - [ ] [`mapTo`](cards/B01-projection-selection/mapTo/README.md) — authored; tests and design approval pending
-- [ ] [`pluck`](https://github.com/ReactiveX/rxjs/tree/7.8.2/src/internal/operators/pluck.ts)
+- [ ] [`pluck`](cards/B01-projection-selection/pluck/README.md) — authored; tests and design approval pending
 - [ ] [`filter`](cards/B01-projection-selection/filter/README.md) — authored; tests and design approval pending
 - [ ] [`partition`](cards/B01-projection-selection/partition/README.md) — authored; tests and design approval pending
 
@@ -324,7 +324,17 @@ The [mapTo Supercard](cards/B01-projection-selection/mapTo/README.md) specialize
 
 ![mapTo Operator Supercard](cards/B01-projection-selection/mapTo/supercard.svg)
 
-Next: pluck. Extend the design for temporal behavior in later buckets.
+## B01.5 — Property extraction
+
+The [pluck Supercard](cards/B01-projection-selection/pluck/README.md) specializes map with a nonempty property path. It distinguishes an undefined next from a suppressed emission, preserves a final null, and documents construction-time and property-access errors. Twelve additional runtime tests are authored; execution remains pending.
+
+![pluck Operator Supercard](cards/B01-projection-selection/pluck/supercard.svg)
+
+### B01 — Authoring complete
+
+All five Supercards for Projection and Selection are authored and committed. They establish the canonical 1 : 1 and 1 : 2 layouts, predicate, projection, constant and property-path configuration roles, suppressed emissions, complementary output lanes and explicit connection semantics. Runtime verification is pending for all five cards; individual design review remains pending except for the approved map calibration.
+
+Next production bucket: B02 — State and history (scan, pairwise, distinct, distinctUntilChanged, distinctUntilKeyChanged).
 
 ## Attribution
 

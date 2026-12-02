@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "0.1",
+  "rxjsVersion": "7.8.2",
+  "operator": "pluck",
+  "bucket": "B01",
+  "card": "B01.5",
+  "family": "Property extraction",
+  "status": "authored-tests-pending",
+  "calibration": false,
+  "designApproved": false,
+  "intention": "Extract a nested property from each value",
+  "algebra": {
+    "arity": {
+      "input": 1,
+      "output": 1
+    },
+    "inputs": [
+      {
+        "role": "Source",
+        "type": "A*"
+      }
+    ],
+    "outputs": [
+      {
+        "role": "Extracted",
+        "type": "(B | undefined)*"
+      }
+    ],
+    "configuration": [
+      {
+        "role": "Property path",
+        "type": "Path",
+        "kind": "nonempty sequence of property keys (string | number | symbol)"
+      }
+    ],
+    "signature": "Path → (A* → (B | undefined)*)",
+    "simplifiedSignature": "Path → (A* → (B | undefined)*)",
+    "notation": "A* = Observable<A>; B denotes possible resolved final property values, including null if applicable; | denotes type union; Path is nonempty. This behavioral signature explicitly models unresolved paths, even where the TypeScript overload does not include undefined.",
+    "composition": "pluck('user','id') ≃ map(x => x?.user?.id)",
+    "valueCardinality": {
+      "input": 1,
+      "output": 1,
+      "qualification": "Per normally processed next on an open connection; undefined is a next value."
+    },
+    "overloads": [
+      "Typed keyof overloads for paths up to six keys; longer/string fallback overloads return unknown.",
+      "The source implementation accepts string, number and symbol keys; numeric and symbol access is covered upstream.",
+      "Deprecated in 7.8.2; the source announces planned removal in v8. Prefer map with optional chaining."
+    ]
+  },
+  "behavior": {
+    "state": "Capture the nonempty property path when constructing the operator. Walk from the new input value on every next; no source value history. The delegated map index is unused by extraction.",
+    "next": "Read the property keys in sequence using null-safe access. Return undefined when lookup yields undefined (missing property, explicitly undefined property or nullish receiver). Preserve a resolved final value, including null, false, 0, empty string or an object reference.",
+    "time": "Lookup and emit synchronously in the same logical notification turn; no scheduler or delay is introduced.",
+    "complete": "Forward source completion; an empty source emits no property values.",
+    "error": "Forward source errors. Exceptions during property access (e.g. a throwing getter or proxy trap) error the output and close that upstream subscription. An empty path throws synchronously at operator factory invocation, not as an output error signal.",
+    "cancellation": "Downstream cancellation tears down the upstream connection without synthesizing completion.",
+    "sharing": "No sharing or inner subscription added; extraction is evaluated per subscription."
+  },
+  "example": {
+    "sourceKind": "cold",
+    "propertyPath": [
+      "user",
+      "id"
+    ],
+    "sourceMarble": "--a--b--c--d--|",
+    "sourceValues": {
+      "a": {
+        "user": {
+          "id": 1
+        }
+      },
+      "b": {
+        "user": {}
+      },
+      "c": {
+        "user": {
+          "id": null
+        }
+      },
+      "d": {
+        "user": {
+          "id": 4
+        }
+      }
+    },
+    "outputMarble": "--a--b--c--d--|",
+    "outputValues": {
+      "a": 1,
+      "c": null,
+      "d": 4
+    },
+    "undefinedOutputKeys": [
+      "b"
+    ],
+    "encodingNote": "JSON cannot represent undefined. Restore the b property explicitly as undefined before passing outputValues to TestScheduler.",
+    "subscriptions": "^-------------!",
+    "frames": [
+      2,
+      5,
+      8,
+      11
+    ],
+    "outputFrames": [
+      2,
+      5,
+      8,
+      11
+    ],
+    "completionFrame": 14,
+    "timeUnit": "virtual frame (1 ms in TestScheduler.run)"
+  },
+  "useCases": [
+    "Extract nested fields",
+    "Read event properties",
+    "Project data records",
+    "Select array elements"
+  ],
+  "takeaways": [
+    "One result per normally processed next, including undefined",
+    "Final null is preserved, unlike a nullish intermediate receiver",
+    "Property lookup exceptions terminate the affected subscription",
+    "Prefer map(x => x?.user?.id) in new code"
+  ],
+  "references": {
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/pluck.ts",
+    "tests": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/pluck-spec.ts",
+    "delegate": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/map.ts",
+    "exports": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/operators/index.ts"
+  },
+  "verification": {
+    "sourceReviewed": true,
+    "upstreamTestsReviewed": true,
+    "svgRendered": true,
+    "visualInspection": true,
+    "staticTraceChecked": true,
+    "localTests": "not run: npm registry DNS lookup failed (EAI_AGAIN)"
+  }
+}

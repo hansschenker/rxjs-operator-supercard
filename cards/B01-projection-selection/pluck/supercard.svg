@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="816" viewBox="0 0 1100 816" role="img" aria-labelledby="title description">
+  <title id="title">pluck — RxJS Operator Supercard</title>
+  <desc id="description">A property extraction operator with one input and one output. Four nested objects at virtual frames 2, 5, 8 and 11 produce 1, undefined, null and 4. Both streams complete at frame 14. Deprecated; use map and optional chaining.</desc>
+  <style>
+    text {font-family: 'Inter', 'DejaVu Sans', Arial, sans-serif; font-weight: 400; fill: #26313e; font-size: 17px;}
+    .heading {font-size: 18px; font-weight: 500; fill: #ad246c;}
+    .muted {font-size: 15px; fill: #647181;}
+    .small {font-size: 15px;}
+    .pink {fill: #ad246c;}
+    .purple {fill: #7045a3;}
+    .panel {fill: white; stroke: #dce1e8; stroke-width: 1.1;}
+    .line {fill: none; stroke: #566575; stroke-width: 1.5;}
+    .flow {fill: none; stroke: #ad246c; stroke-width: 1.5;}
+    .guide {stroke: #c6ced8; stroke-width: 1; stroke-dasharray: 4 5;}
+    .marble {fill: #fceaf3; stroke: #ad246c; stroke-width: 1.3;}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#566575" stroke-width="1.2"/></marker>
+    <marker id="pinkArrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#ad246c" stroke-width="1.2"/></marker>
+    <marker id="purpleArrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#7045a3" stroke-width="1.2"/></marker>
+  </defs>
+  <rect width="1100" height="816" fill="#f7f9fc"/>
+  <text x="36" y="31" class="muted" letter-spacing="1.4">RXJS OPERATOR SUPERCARD</text>
+  <text x="36" y="78" style="font-size:40px;font-weight:500;fill:#ad246c">pluck</text>
+  <text x="170" y="76" style="font-size:20px">Extract a nested property from each value</text>
+  <text x="1064" y="34" text-anchor="end" class="muted">RxJS 7.8.2 · B01.5</text>
+  <text x="1064" y="76" text-anchor="end" class="purple">Property extraction · 1 : 1</text>
+  <rect class="panel" x="36" y="100" width="493" height="263" rx="12"/>
+  <rect class="panel" x="545" y="100" width="519" height="263" rx="12"/>
+  <text class="heading" x="58" y="130">01 — Algebra</text>
+  <text class="heading" x="567" y="130">02 — Behavior</text>
+  <text x="282.5" y="161" class="purple" text-anchor="middle">Property path</text>
+  <text x="282.5" y="182" class="purple small" text-anchor="middle">Path = nonempty list of keys</text>
+  <path d="M282.5 191 V218" stroke="#7045a3" stroke-width="1.5" stroke-dasharray="4 4" fill="none" marker-end="url(#purpleArrow)"/>
+  <rect x="218" y="218" width="129" height="58" rx="9" fill="#fceaf3" stroke="#ad246c" stroke-width="1.3"/>
+  <text x="282.5" y="253" text-anchor="middle" style="font-size:21px;font-weight:500">pluck</text>
+  <path class="line" d="M59 247 H218" marker-end="url(#arrow)"/>
+  <path class="flow" d="M347 247 H506" marker-end="url(#pinkArrow)"/>
+  <text x="138.5" y="234" text-anchor="middle">Source</text>
+  <text x="426.5" y="234" text-anchor="middle">Extracted</text>
+  <text x="138.5" y="269" text-anchor="middle" class="pink">A*</text>
+  <text x="426.5" y="269" text-anchor="middle" class="pink">(B | undefined)*</text>
+  <text x="282.5" y="304" text-anchor="middle" class="muted">1 : 1 — Observable ports</text>
+  <text x="282.5" y="330" text-anchor="middle" style="font-size:19px">Path → (A* → (B | undefined)*)</text>
+  <text x="282.5" y="350" text-anchor="middle" class="muted">Derived from map and property access</text>
+  <text x="567" y="160" class="purple">State rules</text>
+  <text x="567" y="185">• Capture a nonempty property path.</text>
+  <text x="567" y="210">• Walk the path afresh for each source value.</text>
+  <text x="567" y="235">• Unresolved path → undefined; final null stays.</text>
+  <text x="567" y="266" class="purple">Time and lifecycle rules</text>
+  <text x="567" y="291">• Synchronous lookup; no scheduler added.</text>
+  <text x="567" y="316">• Forward completion/errors; cancel upstream.</text>
+  <text x="567" y="341">• Getter throws → error; empty path throws at setup.</text>
+  <rect class="panel" x="36" y="379" width="1028" height="271" rx="12"/>
+  <text class="heading" x="58" y="409">03 — Execution</text>
+  <text x="1042" y="409" text-anchor="end" class="muted">Illustrative cold source · virtual time</text>
+  <text x="58" y="467">Source</text>
+  <text x="58" y="588">Extracted</text>
+  <path class="line" d="M205 461 H1028" marker-end="url(#arrow)"/>
+  <path class="flow" d="M205 582 H1028" marker-end="url(#pinkArrow)"/>
+  <path class="guide" d="M309 480 V562 M465 480 V562 M621 480 V562 M777 480 V562 M933 480 V562"/>
+  <g text-anchor="middle">
+    <rect class="marble" x="240" y="442" width="138" height="38" rx="19"/><text x="309" y="466" style="font-size:13px">{user:{id:1}}</text>
+    <rect class="marble" x="396" y="442" width="138" height="38" rx="19"/><text x="465" y="466" style="font-size:13px">{user:{}}</text>
+    <rect class="marble" x="552" y="442" width="138" height="38" rx="19"/><text x="621" y="466" style="font-size:13px">{user:{id:null}}</text>
+    <rect class="marble" x="708" y="442" width="138" height="38" rx="19"/><text x="777" y="466" style="font-size:13px">{user:{id:4}}</text>
+    <rect class="marble" x="290" y="563" width="38" height="38" rx="19"/><text x="309" y="588">1</text>
+    <rect class="marble" x="409" y="563" width="112" height="38" rx="19"/><text x="465" y="588">undefined</text>
+    <rect class="marble" x="591" y="563" width="60" height="38" rx="19"/><text x="621" y="588">null</text>
+    <rect class="marble" x="758" y="563" width="38" height="38" rx="19"/><text x="777" y="588">4</text>
+    <path d="M933 449 V473 M933 570 V594" stroke="#566575" stroke-width="2"/>
+    <text x="205" y="625" class="muted">0</text><text x="309" y="625" class="muted">2</text><text x="465" y="625" class="muted">5</text><text x="621" y="625" class="muted">8</text><text x="777" y="625" class="muted">11</text><text x="933" y="625" class="muted">14</text>
+  </g>
+  <rect x="205" y="500" width="823" height="42" rx="7" fill="#fceaf3" stroke="#ad246c" stroke-width="1"/>
+  <text x="616.5" y="527" text-anchor="middle" style="font-size:19px;font-weight:500">pluck('user', 'id')</text>
+  <text x="1028" y="625" class="muted" text-anchor="end">Time →</text>
+  <rect class="panel" x="36" y="666" width="493" height="114" rx="12"/>
+  <rect class="panel" x="545" y="666" width="519" height="114" rx="12"/>
+  <text class="heading" x="58" y="696">04 — Use cases</text>
+  <text x="58" y="726">Extract nested fields · Read event properties</text>
+  <text x="58" y="751">Project data records · Select array elements</text>
+  <text class="heading" x="567" y="696">05 — Key takeaways</text>
+  <text x="567" y="726">Undefined is a value, not a dropped emission.</text>
+  <text x="567" y="751">Deprecated: use map(x ⇒ x?.user?.id).</text>
+  <text x="36" y="802" class="muted">Algebra · Behavior · Execution</text>
+  <text x="1064" y="802" text-anchor="end" class="muted">Visual standard v0.1</text>
+</svg>

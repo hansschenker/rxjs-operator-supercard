@@ -1,7 +1,7 @@
 {
   "rxjsVersion": "7.8.2",
   "total": 113,
-  "authored": 4,
+  "authored": 5,
   "verified": 0,
   "operators": [
     {
@@ -25,7 +25,9 @@
       "operator": "pluck",
       "bucket": "B01",
       "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/pluck.ts",
-      "status": "planned"
+      "status": "authored-tests-pending",
+      "card": "cards/B01-projection-selection/pluck",
+      "designApproved": false
     },
     {
       "operator": "filter",
