@@ -6,6 +6,33 @@ One operator. One Supercard. Three dimensions of understanding.
 
 A visual reference for the course **RxJS – Do not fear the Algebra**. Maximum semantic density with minimum visual complexity.
 
+## Browse the Supercards with VitePress
+
+The documentation website is generated from `manifest/operators.json`, the 17 behavior-family definitions in `manifest/buckets.json`, and the canonical card README, spec and SVG files. There are no manually duplicated Supercards in the site.
+
+- Behavior-family sidebar and gallery pages.
+- Alphabetical index covering the complete operator inventory.
+- Full-width Supercard pages with previous/next navigation in teaching order, plus local search.
+- Explicit status for planned, authored and verified operators.
+
+Use Node 22.6+ and run:
+
+```sh
+npm install
+npm run dev
+```
+
+Open the URL printed by VitePress. For a production build:
+
+```sh
+npm run build
+npm run preview
+```
+
+`npm run docs:check` runs the dependency-free site generation checks. `npm run docs:generate` regenerates `docs/generated/` from the manifest and card files. Restart the dev server after adding a new card or changing the inventory; dev and build regenerate the site automatically. The generated directory is ignored by Git. VitePress 1.6.4 uses the compatible Vite 5.4 line.
+
+GitHub Pages project base: `/rxjs-operator-supercard/`. To deploy under a different base, set `DOCS_BASE` (with leading and trailing slashes) before building. The expected Pages URL is `https://hansschenker.github.io/rxjs-operator-supercard/` once Pages is configured and a deployment succeeds.
+
 ## Teaching model
 
 **RxJS = Algebra + Behavior + Execution**

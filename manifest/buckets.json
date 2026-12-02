@@ -1,0 +1,77 @@
+[
+  {
+    "id": "B01",
+    "title": "Projection and selection",
+    "order": [
+      "map",
+      "filter",
+      "partition",
+      "mapTo",
+      "pluck"
+    ]
+  },
+  {
+    "id": "B02",
+    "title": "State and history"
+  },
+  {
+    "id": "B03",
+    "title": "Take and skip"
+  },
+  {
+    "id": "B04",
+    "title": "Search and quantification"
+  },
+  {
+    "id": "B05",
+    "title": "Reduction and aggregation"
+  },
+  {
+    "id": "B06",
+    "title": "Sequence construction and combination"
+  },
+  {
+    "id": "B07",
+    "title": "Multi-source coordination"
+  },
+  {
+    "id": "B08",
+    "title": "Flattening — merge and concat"
+  },
+  {
+    "id": "B09",
+    "title": "Flattening — switch and exhaust"
+  },
+  {
+    "id": "B10",
+    "title": "Higher-order coordination and recursion"
+  },
+  {
+    "id": "B11",
+    "title": "Time-based gating and sampling"
+  },
+  {
+    "id": "B12",
+    "title": "Time shifting, scheduling and measurement"
+  },
+  {
+    "id": "B13",
+    "title": "Buffering"
+  },
+  {
+    "id": "B14",
+    "title": "Windowing and grouping"
+  },
+  {
+    "id": "B15",
+    "title": "Lifetime, recovery and repetition"
+  },
+  {
+    "id": "B16",
+    "title": "Connection and sharing"
+  },
+  {
+    "id": "B17",
+    "title": "Observation and protocol"
+  }
+]

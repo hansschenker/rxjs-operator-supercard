@@ -7,9 +7,21 @@
     "node": ">=22.6.0"
   },
   "scripts": {
-    "test": "node --experimental-strip-types --test tests/*.test.ts"
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "dev": "npm run docs:dev",
+    "build": "npm run docs:build",
+    "preview": "npm run docs:preview",
+    "docs:generate": "node scripts/generate-docs.mjs",
+    "docs:check": "node --test tests/site.test.mjs",
+    "docs:dev": "npm run docs:generate && vitepress dev docs",
+    "docs:build": "npm run docs:check && npm run docs:generate && vitepress build docs",
+    "docs:preview": "vitepress preview docs"
   },
   "dependencies": {
     "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "vite": "^5.4.21",
+    "vitepress": "1.6.4"
   }
 }
