@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "0.1",
+  "rxjsVersion": "7.8.2",
+  "operator": "mapTo",
+  "bucket": "B01",
+  "card": "B01.4",
+  "family": "Constant projection",
+  "status": "authored-tests-pending",
+  "calibration": false,
+  "designApproved": false,
+  "intention": "Replace each source value with a constant",
+  "algebra": {
+    "arity": {
+      "input": 1,
+      "output": 1
+    },
+    "inputs": [
+      {
+        "role": "Source",
+        "type": "A*"
+      }
+    ],
+    "outputs": [
+      {
+        "role": "Projected",
+        "type": "B*"
+      }
+    ],
+    "configuration": [
+      {
+        "role": "Constant",
+        "type": "B",
+        "kind": "value"
+      }
+    ],
+    "signature": "B → (A* → B*)",
+    "simplifiedSignature": "B → (A* → B*)",
+    "notation": "A* = Observable<A>; B* = Observable<B>; A is unconstrained",
+    "composition": "mapTo(b) ≃ map(() => b)",
+    "valueCardinality": {
+      "input": 1,
+      "output": 1,
+      "qualification": "Per normally processed next on an open connection"
+    },
+    "overloads": [
+      "mapTo<R>(value: R): OperatorFunction<unknown, R>",
+      "Legacy explicit T,R overload is deprecated; the 7.8.2 source announces removal of this signature in v8 and of mapTo itself in v9. These are the deprecation plans recorded in 7.8.2, not claims about subsequent releases."
+    ],
+    "deprecation": "Deprecated in RxJS 7.8.2. Prefer map(() => value)."
+  },
+  "behavior": {
+    "state": "Capture the configured value once at factory invocation. No source value history is retained; delegated map maintains a subscription-local index, but the constant projector ignores it. Object constants retain their identity; they are not cloned or frozen.",
+    "next": "For each received next, ignore the source value and emit the configured value unchanged on the open output connection.",
+    "time": "Emit synchronously in the incoming notification turn. No scheduler or delay is introduced.",
+    "complete": "Forward source completion without emitting any additional value.",
+    "error": "Forward source errors unchanged.",
+    "cancellation": "Downstream cancellation tears down the upstream subscription without synthesizing completion.",
+    "sharing": "No sharing or inner subscription added; each downstream subscription connects upstream. Capturing the same object in configuration is not sharing an execution."
+  },
+  "example": {
+    "sourceKind": "cold",
+    "constant": "X",
+    "sourceMarble": "--a--b--c--d--|",
+    "sourceValues": {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "d": 4
+    },
+    "outputMarble": "--x--x--x--x--|",
+    "outputValues": {
+      "x": "X"
+    },
+    "subscriptions": "^-------------!",
+    "frames": [
+      2,
+      5,
+      8,
+      11
+    ],
+    "outputFrames": [
+      2,
+      5,
+      8,
+      11
+    ],
+    "completionFrame": 14,
+    "timeUnit": "virtual frame (1 ms in TestScheduler.run)"
+  },
+  "useCases": [
+    "Emit fixed action tokens",
+    "Label events",
+    "Replace payloads with status values"
+  ],
+  "takeaways": [
+    "One constant for every next; original emission order and logical timing preserved",
+    "No delay, filtering, additional sharing or inner subscriptions",
+    "Configured object identity is preserved",
+    "Use map(() => value) in new code"
+  ],
+  "references": {
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mapTo.ts",
+    "tests": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/mapTo-spec.ts",
+    "delegate": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/map.ts",
+    "exports": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/operators/index.ts"
+  },
+  "verification": {
+    "sourceReviewed": true,
+    "upstreamTestsReviewed": true,
+    "svgRendered": true,
+    "visualInspection": true,
+    "staticTraceChecked": true,
+    "localTests": "not run: npm registry DNS lookup failed"
+  }
+}
