@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "0.1",
+  "rxjsVersion": "7.8.2",
+  "operator": "partition",
+  "bucket": "B01",
+  "card": "B01.3",
+  "family": "Routing",
+  "status": "authored-tests-pending",
+  "calibration": false,
+  "designApproved": false,
+  "intention": "Split into two complementary streams",
+  "algebra": {
+    "arity": {
+      "input": 1,
+      "output": 2
+    },
+    "inputs": [
+      {
+        "role": "Source",
+        "type": "A*"
+      }
+    ],
+    "outputs": [
+      {
+        "role": "Accepted",
+        "type": "A*",
+        "condition": "p"
+      },
+      {
+        "role": "Rejected",
+        "type": "A*",
+        "condition": "¬p"
+      }
+    ],
+    "configuration": [
+      {
+        "role": "Predicate",
+        "type": "A × N₀ → Bool",
+        "kind": "function"
+      }
+    ],
+    "signature": "(A × N₀ → Bool) → (A* → A* × A*)",
+    "simplifiedSignature": "(A → Bool) → (A* → A* × A*)",
+    "rootSignature": "A* × (A × N₀ → Bool) → A* × A*",
+    "rootInputNote": "Root function accepts ObservableInput<A>; diagram restricts it to an Observable source.",
+    "composition": "source => [filter(p)(source), filter((a,i) => !p(a,i))(source)]",
+    "notation": "N₀ = idealized nonnegative integer index; Bool = boolean; A* = Observable<A>; output pair contains two Observable descriptions, not an Observable of pairs",
+    "overloads": [
+      "Root partition(source, predicate) with type guard narrows accepted to S* and rejected to Exclude<A,S>* according to the declared type guard.",
+      "Pipeable partition(predicate) from rxjs/operators is deprecated in 7.8.2; root partition is preferred.",
+      "Optional root thisArg overload is deprecated."
+    ],
+    "valueCardinality": {
+      "perBranch": "0 or 1 per successful predicate evaluation on an open connection",
+      "acrossBranches": "Exactly one output across matching input occurrences only if both branches receive the same trace with matching indices and complementary deterministic evaluations; not a general one-pass routing guarantee."
+    }
+  },
+  "behavior": {
+    "state": "Each subscription to either output starts a separate index at zero and increments for every received source value, including filtered-out values. No value buffer.",
+    "next": "Accepted branch tests p(a,i++); rejected branch tests !p(a,i++). Forward original value only if that branch's test succeeds and connection remains open.",
+    "time": "Evaluate synchronously; no scheduler added. Retain logical emission times for forwarded values on each branch.",
+    "complete": "Forward source completion independently on each subscribed branch.",
+    "error": "Source error and thrown predicate exceptions terminate and tear down the affected subscription. No automatic error broadcast to the other branch.",
+    "cancellation": "Downstream unsubscription closes only that branch's upstream subscription; no synthetic completion.",
+    "sharing": "No sharing is introduced. Each subscription to either output subscribes to the source. With a cold source this may duplicate production. Sharing the source can share upstream execution for overlapping subscriptions, but predicate evaluation still occurs independently. Late subscriptions can miss values or see different indices."
+  },
+  "example": {
+    "sourceKind": "cold",
+    "predicate": "x => x % 2 === 0",
+    "sourceMarble": "--a--b--c--d--|",
+    "sourceValues": {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "d": 4
+    },
+    "acceptedMarble": "-----b-----d--|",
+    "acceptedValues": {
+      "b": 2,
+      "d": 4
+    },
+    "rejectedMarble": "--a-----c-----|",
+    "rejectedValues": {
+      "a": 1,
+      "c": 3
+    },
+    "subscriptions": [
+      "^-------------!",
+      "^-------------!"
+    ],
+    "frames": [
+      2,
+      5,
+      8,
+      11
+    ],
+    "acceptedFrames": [
+      5,
+      11
+    ],
+    "rejectedFrames": [
+      2,
+      8
+    ],
+    "completionFrame": 14,
+    "timeUnit": "virtual frame (1 ms in TestScheduler.run)",
+    "assumptions": "Both subscriptions start at frame 0; deterministic cold source has identical trace per subscription; pure value-only predicate."
+  },
+  "useCases": [
+    "Valid / invalid data",
+    "Matching / other events",
+    "Type narrowing",
+    "Conditional workflows"
+  ],
+  "takeaways": [
+    "1 : 2 topology, not a shared one-pass router",
+    "One predicate and its negation, evaluated separately",
+    "Two independent subscriptions by default",
+    "Prefer the root partition(source$, p) API"
+  ],
+  "references": {
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/partition.ts",
+    "rootSource": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/observable/partition.ts",
+    "tests": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/observables/partition-spec.ts",
+    "negation": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/util/not.ts",
+    "exports": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/operators/index.ts"
+  },
+  "verification": {
+    "sourceReviewed": true,
+    "upstreamTestsReviewed": true,
+    "svgRendered": true,
+    "visualInspection": true,
+    "localTests": "not run: npm registry DNS lookup failed"
+  }
+}

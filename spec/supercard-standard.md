@@ -20,6 +20,10 @@ Algebra · Behavior · Execution. The approved map card defines the baseline com
 - Completion bar, error marker and cancellation marker must remain distinguishable. Keep source/output events on the same time scale. Do not spread synchronous emissions across invented times.
 - State, time and lifecycle claims are conditional on normal protocol execution; explicitly identify thrown user functions and cancellation.
 
+## Multi-output extension (B01.3)
+
+The [partition Supercard](../cards/B01-projection-selection/partition/README.md) extends the canonical layout to 1 : 2 arity. Label both outputs by semantic role and indicate their conditions separately from their stream types. Provide one aligned output lane per displayed branch. An illustrative representative source lane may compress identical traces, but label it explicitly and record all subscription intervals in the fixture. Do not imply shared execution merely from a branching description diagram. Keep completion, error and unsubscription local to the relevant connection.
+
 ## Quality gates
 
 1. Review version-pinned source, exports, overloads, deprecations and upstream tests.

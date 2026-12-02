@@ -30,7 +30,7 @@ Each bucket groups operators by primary teaching behavior, not an exclusive math
 
 | Bucket | Behavior family | Cards | Status |
 |---|---|---:|---|
-| 01 | Projection and selection | 5 | 2 authored; tests pending |
+| 01 | Projection and selection | 5 | 3 authored; tests pending |
 | 02 | State and history | 5 | Planned |
 | 03 | Take and skip | 8 | Planned |
 | 04 | Search and quantification | 9 | Planned |
@@ -47,7 +47,7 @@ Each bucket groups operators by primary teaching behavior, not an exclusive math
 | 15 | Lifetime, recovery and repetition | 10 | Planned |
 | 16 | Connection and sharing | 9 | Planned |
 | 17 | Observation and protocol | 5 | Planned |
-| | **Total** | **113** | **2 authored / 0 verified** |
+| | **Total** | **113** | **3 authored / 0 verified** |
 
 ### B01 — Projection and selection (5)
 
@@ -57,7 +57,7 @@ Projection functions, predicates and complementary routing.
 - [ ] [`mapTo`](https://github.com/ReactiveX/rxjs/tree/7.8.2/src/internal/operators/mapTo.ts)
 - [ ] [`pluck`](https://github.com/ReactiveX/rxjs/tree/7.8.2/src/internal/operators/pluck.ts)
 - [ ] [`filter`](cards/B01-projection-selection/filter/README.md) — authored; tests and design approval pending
-- [ ] [`partition`](https://github.com/ReactiveX/rxjs/tree/7.8.2/src/internal/operators/partition.ts)
+- [ ] [`partition`](cards/B01-projection-selection/partition/README.md) — authored; tests and design approval pending
 
 ### B02 — State and history (5)
 
@@ -312,7 +312,13 @@ The [filter Supercard](cards/B01-projection-selection/filter/README.md) extends 
 
 ![filter Operator Supercard](cards/B01-projection-selection/filter/supercard.svg)
 
-Next: partition, mapTo and pluck. Extend the design for multi-port and temporal behavior in later buckets.
+## B01.3 — Conditional routing
+
+The [partition Supercard](cards/B01-projection-selection/partition/README.md) introduces 1 : 2 topology, complementary predicate labels and two aligned output timelines. It distinguishes two descriptions from a shared execution, and documents the preferred root function and deprecated pipeable form. Nine additional runtime test cases are authored; execution remains pending.
+
+![partition Operator Supercard](cards/B01-projection-selection/partition/supercard.svg)
+
+Next: mapTo and pluck. Extend the design for temporal behavior in later buckets.
 
 ## Attribution
 
