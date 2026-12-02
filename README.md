@@ -30,7 +30,7 @@ Each bucket groups operators by primary teaching behavior, not an exclusive math
 
 | Bucket | Behavior family | Cards | Status |
 |---|---|---:|---|
-| 01 | Projection and selection | 5 | 1 authored; tests pending |
+| 01 | Projection and selection | 5 | 2 authored; tests pending |
 | 02 | State and history | 5 | Planned |
 | 03 | Take and skip | 8 | Planned |
 | 04 | Search and quantification | 9 | Planned |
@@ -47,7 +47,7 @@ Each bucket groups operators by primary teaching behavior, not an exclusive math
 | 15 | Lifetime, recovery and repetition | 10 | Planned |
 | 16 | Connection and sharing | 9 | Planned |
 | 17 | Observation and protocol | 5 | Planned |
-| | **Total** | **113** | **1 authored / 0 verified** |
+| | **Total** | **113** | **2 authored / 0 verified** |
 
 ### B01 — Projection and selection (5)
 
@@ -56,7 +56,7 @@ Projection functions, predicates and complementary routing.
 - [ ] [`map`](cards/B01-projection-selection/map/README.md) — canonical visual standard approved; tests pending
 - [ ] [`mapTo`](https://github.com/ReactiveX/rxjs/tree/7.8.2/src/internal/operators/mapTo.ts)
 - [ ] [`pluck`](https://github.com/ReactiveX/rxjs/tree/7.8.2/src/internal/operators/pluck.ts)
-- [ ] [`filter`](https://github.com/ReactiveX/rxjs/tree/7.8.2/src/internal/operators/filter.ts)
+- [ ] [`filter`](cards/B01-projection-selection/filter/README.md) — authored; tests and design approval pending
 - [ ] [`partition`](https://github.com/ReactiveX/rxjs/tree/7.8.2/src/internal/operators/partition.ts)
 
 ### B02 — State and history (5)
@@ -306,7 +306,13 @@ The [map Supercard](cards/B01-projection-selection/map/README.md) is the approve
 
 Source and upstream tests reviewed. Six new executable test cases are authored; local execution is pending because npm installation was unavailable. Run `npm install` and `npm test` with Node 22.6+.
 
-Next: filter, partition, mapTo and pluck. Extend the design for multi-port and temporal behavior in later buckets.
+## B01.2 — Selection
+
+The [filter Supercard](cards/B01-projection-selection/filter/README.md) extends the approved visual grammar with a drop marker to distinguish rejected values from emitted values. Its Observable port arity is 1 : 1, while its per-value cardinality is 0 or 1 output. Nine additional behavioral test cases are authored, but not yet executed.
+
+![filter Operator Supercard](cards/B01-projection-selection/filter/supercard.svg)
+
+Next: partition, mapTo and pluck. Extend the design for multi-port and temporal behavior in later buckets.
 
 ## Attribution
 

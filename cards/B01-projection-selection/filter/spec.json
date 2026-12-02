@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "0.1",
+  "rxjsVersion": "7.8.2",
+  "operator": "filter",
+  "bucket": "B01",
+  "card": "B01.2",
+  "family": "Selection",
+  "status": "authored-tests-pending",
+  "calibration": false,
+  "designApproved": false,
+  "intention": "Propagate values satisfying a predicate",
+  "algebra": {
+    "arity": {
+      "input": 1,
+      "output": 1
+    },
+    "inputs": [
+      {
+        "role": "Source",
+        "type": "A*"
+      }
+    ],
+    "outputs": [
+      {
+        "role": "Selected",
+        "type": "A*"
+      }
+    ],
+    "configuration": [
+      {
+        "role": "Predicate",
+        "type": "A × N₀ → Bool",
+        "kind": "function"
+      }
+    ],
+    "signature": "(A × N₀ → Bool) → (A* → A*)",
+    "simplifiedSignature": "(A → Bool) → (A* → A*)",
+    "valueCardinality": {
+      "input": 1,
+      "output": [
+        0,
+        1
+      ],
+      "qualification": "Per normally processed next on an open subscription"
+    },
+    "notation": "N₀ = idealized nonnegative integer index; Bool = boolean; A* = Observable<A>",
+    "overloads": [
+      "Type guard: (a: A, index: number) => a is S, with S extends A, narrows the output to Observable<S>.",
+      "BooleanConstructor: narrows the output to TruthyTypesOf<A>.",
+      "Optional thisArg overload is deprecated, not filter itself."
+    ]
+  },
+  "behavior": {
+    "state": "Each subscription starts with index = 0; no prior values are stored. Increment the index for every received next, before invoking the predicate, including rejected inputs.",
+    "next": "Evaluate predicate(a, i++). If truthy, propagate the original value on the open connection; otherwise emit nothing.",
+    "time": "Evaluate synchronously in the incoming notification turn. With a pure total predicate, preserve the order and logical emission times of accepted values. No scheduler added.",
+    "complete": "Forward source completion even if all values were rejected.",
+    "error": "Forward source errors; a predicate exception terminates the output with an error and tears down the upstream connection.",
+    "cancellation": "Downstream cancellation closes upstream without synthesizing a completion signal.",
+    "sharing": "No sharing or inner subscriptions added; index state is local to each subscription."
+  },
+  "example": {
+    "sourceKind": "cold",
+    "predicate": "x => x % 2 === 0",
+    "sourceMarble": "--a--b--c--d--|",
+    "sourceValues": {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "d": 4
+    },
+    "outputMarble": "-----b-----d--|",
+    "outputValues": {
+      "b": 2,
+      "d": 4
+    },
+    "subscriptions": "^-------------!",
+    "frames": [
+      2,
+      5,
+      8,
+      11
+    ],
+    "outputFrames": [
+      5,
+      11
+    ],
+    "rejectedFrames": [
+      2,
+      8
+    ],
+    "completionFrame": 14,
+    "timeUnit": "virtual frame (1 ms in TestScheduler.run)",
+    "decisionTrace": [
+      {
+        "frame": 2,
+        "value": 1,
+        "index": 0,
+        "accepted": false
+      },
+      {
+        "frame": 5,
+        "value": 2,
+        "index": 1,
+        "accepted": true
+      },
+      {
+        "frame": 8,
+        "value": 3,
+        "index": 2,
+        "accepted": false
+      },
+      {
+        "frame": 11,
+        "value": 4,
+        "index": 3,
+        "accepted": true
+      }
+    ]
+  },
+  "useCases": [
+    "Select valid data",
+    "Gate user actions",
+    "Match search criteria",
+    "Narrow types"
+  ],
+  "takeaways": [
+    "Observable arity 1 : 1 differs from per-value cardinality 1 : 0 or 1",
+    "Accepted values are forwarded without transformation",
+    "No added scheduler, sharing or inner connection",
+    "Rejection is neither an error nor a completion"
+  ],
+  "references": {
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/filter.ts",
+    "tests": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/filter-spec.ts",
+    "exports": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/operators/index.ts"
+  },
+  "verification": {
+    "sourceReviewed": true,
+    "upstreamTestsReviewed": true,
+    "svgRendered": true,
+    "visualInspection": true,
+    "localTests": "not run: npm registry unavailable"
+  }
+}

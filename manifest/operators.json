@@ -1,7 +1,7 @@
 {
   "rxjsVersion": "7.8.2",
   "total": 113,
-  "authored": 1,
+  "authored": 2,
   "verified": 0,
   "operators": [
     {
@@ -29,7 +29,9 @@
       "operator": "filter",
       "bucket": "B01",
       "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/filter.ts",
-      "status": "planned"
+      "status": "authored-tests-pending",
+      "card": "cards/B01-projection-selection/filter",
+      "designApproved": false
     },
     {
       "operator": "partition",
