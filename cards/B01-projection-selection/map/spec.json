@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "0.1",
+  "rxjsVersion": "7.8.2",
+  "operator": "map",
+  "bucket": "B01",
+  "card": "B01.1",
+  "family": "Projection",
+  "status": "authored-tests-pending",
+  "calibration": true,
+  "designApproved": true,
+  "intention": "Transform each source value",
+  "algebra": {
+    "arity": {
+      "input": 1,
+      "output": 1
+    },
+    "inputs": [
+      {
+        "role": "Source",
+        "type": "A*"
+      }
+    ],
+    "outputs": [
+      {
+        "role": "Projected",
+        "type": "B*"
+      }
+    ],
+    "configuration": [
+      {
+        "role": "Projection",
+        "type": "A × N₀ → B",
+        "kind": "function"
+      }
+    ],
+    "signature": "(A × N₀ → B) → (A* → B*)",
+    "simplifiedSignature": "(A → B) → (A* → B*)",
+    "notation": "N₀ = nonnegative integer index (idealized JavaScript number); A* = Observable<A>, not an array",
+    "legacyOverload": "map(project, thisArg) is supported in 7.8.2 but deprecated"
+  },
+  "behavior": {
+    "state": "Per subscription, index starts at zero. On each next, pass the current index to project and increment it before invoking project. No prior source value is stored.",
+    "time": "Synchronous projection in the incoming notification turn; no scheduler, delay or inner subscription added.",
+    "next": "Emit the return value of project(value,index) if the connection is still open.",
+    "complete": "Forward source completion.",
+    "error": "Forward source errors; thrown projector exceptions error the output and tear down the subscription.",
+    "cancellation": "Downstream unsubscription closes the upstream subscription; no completion is synthesized.",
+    "sharing": "No multicasting added; index and projection execution are per subscription. Source production and distribution depend on the source."
+  },
+  "example": {
+    "sourceKind": "cold",
+    "projection": "x => x * 10",
+    "multiplier": 10,
+    "sourceMarble": "--a--b--c--d--|",
+    "sourceValues": {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "d": 4
+    },
+    "outputMarble": "--a--b--c--d--|",
+    "outputValues": {
+      "a": 10,
+      "b": 20,
+      "c": 30,
+      "d": 40
+    },
+    "subscriptions": "^-------------!",
+    "frames": [
+      2,
+      5,
+      8,
+      11
+    ],
+    "completionFrame": 14,
+    "timeUnit": "virtual frame (1 ms in TestScheduler.run)"
+  },
+  "useCases": [
+    "Convert units",
+    "Extract properties",
+    "Reshape data",
+    "Adapt event payloads"
+  ],
+  "takeaways": [
+    "One projected result for each successful projection on an open connection",
+    "Preserves order and logical emission timing for pure total projections",
+    "Does not introduce delay, sharing or inner connections"
+  ],
+  "references": {
+    "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/map.ts",
+    "tests": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/map-spec.ts",
+    "exports": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/operators/index.ts"
+  },
+  "verification": {
+    "sourceReviewed": true,
+    "upstreamTestsReviewed": true,
+    "svgRendered": true,
+    "localTests": "not run: npm registry unavailable"
+  }
+}

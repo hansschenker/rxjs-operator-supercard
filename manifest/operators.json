@@ -1,0 +1,689 @@
+{
+  "rxjsVersion": "7.8.2",
+  "total": 113,
+  "authored": 1,
+  "verified": 0,
+  "operators": [
+    {
+      "operator": "map",
+      "bucket": "B01",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/map.ts",
+      "status": "authored-tests-pending",
+      "card": "cards/B01-projection-selection/map",
+      "calibration": true,
+      "designApproved": true
+    },
+    {
+      "operator": "mapTo",
+      "bucket": "B01",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mapTo.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "pluck",
+      "bucket": "B01",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/pluck.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "filter",
+      "bucket": "B01",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/filter.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "partition",
+      "bucket": "B01",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/partition.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "scan",
+      "bucket": "B02",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/scan.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "pairwise",
+      "bucket": "B02",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/pairwise.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "distinct",
+      "bucket": "B02",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/distinct.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "distinctUntilChanged",
+      "bucket": "B02",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/distinctUntilChanged.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "distinctUntilKeyChanged",
+      "bucket": "B02",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/distinctUntilKeyChanged.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "take",
+      "bucket": "B03",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/take.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "takeLast",
+      "bucket": "B03",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/takeLast.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "takeUntil",
+      "bucket": "B03",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/takeUntil.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "takeWhile",
+      "bucket": "B03",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/takeWhile.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "skip",
+      "bucket": "B03",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/skip.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "skipLast",
+      "bucket": "B03",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/skipLast.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "skipUntil",
+      "bucket": "B03",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/skipUntil.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "skipWhile",
+      "bucket": "B03",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/skipWhile.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "first",
+      "bucket": "B04",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/first.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "last",
+      "bucket": "B04",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/last.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "single",
+      "bucket": "B04",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/single.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "elementAt",
+      "bucket": "B04",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/elementAt.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "find",
+      "bucket": "B04",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/find.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "findIndex",
+      "bucket": "B04",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/findIndex.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "every",
+      "bucket": "B04",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/every.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "isEmpty",
+      "bucket": "B04",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/isEmpty.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "sequenceEqual",
+      "bucket": "B04",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/sequenceEqual.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "reduce",
+      "bucket": "B05",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/reduce.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "count",
+      "bucket": "B05",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/count.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "min",
+      "bucket": "B05",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/min.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "max",
+      "bucket": "B05",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/max.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "toArray",
+      "bucket": "B05",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/toArray.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "startWith",
+      "bucket": "B06",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/startWith.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "endWith",
+      "bucket": "B06",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/endWith.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "merge",
+      "bucket": "B06",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/merge.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "mergeWith",
+      "bucket": "B06",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mergeWith.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "concat",
+      "bucket": "B06",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/concat.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "concatWith",
+      "bucket": "B06",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/concatWith.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "combineLatest",
+      "bucket": "B07",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/combineLatest.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "combineLatestWith",
+      "bucket": "B07",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/combineLatestWith.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "withLatestFrom",
+      "bucket": "B07",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/withLatestFrom.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "zip",
+      "bucket": "B07",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/zip.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "zipWith",
+      "bucket": "B07",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/zipWith.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "race",
+      "bucket": "B07",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/race.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "raceWith",
+      "bucket": "B07",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/raceWith.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "mergeAll",
+      "bucket": "B08",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mergeAll.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "mergeMap",
+      "bucket": "B08",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mergeMap.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "mergeMapTo",
+      "bucket": "B08",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mergeMapTo.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "flatMap",
+      "bucket": "B08",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/flatMap.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "concatAll",
+      "bucket": "B08",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/concatAll.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "concatMap",
+      "bucket": "B08",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/concatMap.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "concatMapTo",
+      "bucket": "B08",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/concatMapTo.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "switchAll",
+      "bucket": "B09",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/switchAll.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "switchMap",
+      "bucket": "B09",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/switchMap.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "switchMapTo",
+      "bucket": "B09",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/switchMapTo.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "exhaustAll",
+      "bucket": "B09",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/exhaustAll.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "exhaustMap",
+      "bucket": "B09",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/exhaustMap.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "exhaust",
+      "bucket": "B09",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/exhaust.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "combineLatestAll",
+      "bucket": "B10",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/combineLatestAll.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "combineAll",
+      "bucket": "B10",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/combineAll.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "zipAll",
+      "bucket": "B10",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/zipAll.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "expand",
+      "bucket": "B10",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/expand.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "mergeScan",
+      "bucket": "B10",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mergeScan.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "switchScan",
+      "bucket": "B10",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/switchScan.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "audit",
+      "bucket": "B11",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/audit.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "auditTime",
+      "bucket": "B11",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/auditTime.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "debounce",
+      "bucket": "B11",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/debounce.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "debounceTime",
+      "bucket": "B11",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/debounceTime.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "sample",
+      "bucket": "B11",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/sample.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "sampleTime",
+      "bucket": "B11",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/sampleTime.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "throttle",
+      "bucket": "B11",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/throttle.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "throttleTime",
+      "bucket": "B11",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/throttleTime.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "delay",
+      "bucket": "B12",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/delay.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "delayWhen",
+      "bucket": "B12",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/delayWhen.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "subscribeOn",
+      "bucket": "B12",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/subscribeOn.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "observeOn",
+      "bucket": "B12",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/observeOn.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "timestamp",
+      "bucket": "B12",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/timestamp.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "timeInterval",
+      "bucket": "B12",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/timeInterval.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "buffer",
+      "bucket": "B13",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/buffer.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "bufferCount",
+      "bucket": "B13",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/bufferCount.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "bufferTime",
+      "bucket": "B13",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/bufferTime.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "bufferToggle",
+      "bucket": "B13",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/bufferToggle.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "bufferWhen",
+      "bucket": "B13",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/bufferWhen.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "window",
+      "bucket": "B14",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/window.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "windowCount",
+      "bucket": "B14",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/windowCount.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "windowTime",
+      "bucket": "B14",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/windowTime.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "windowToggle",
+      "bucket": "B14",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/windowToggle.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "windowWhen",
+      "bucket": "B14",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/windowWhen.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "groupBy",
+      "bucket": "B14",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/groupBy.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "defaultIfEmpty",
+      "bucket": "B15",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/defaultIfEmpty.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "throwIfEmpty",
+      "bucket": "B15",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/throwIfEmpty.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "catchError",
+      "bucket": "B15",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/catchError.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "onErrorResumeNextWith",
+      "bucket": "B15",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/onErrorResumeNextWith.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "retry",
+      "bucket": "B15",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/retry.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "retryWhen",
+      "bucket": "B15",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/retryWhen.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "repeat",
+      "bucket": "B15",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/repeat.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "repeatWhen",
+      "bucket": "B15",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/repeatWhen.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "timeout",
+      "bucket": "B15",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/timeout.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "timeoutWith",
+      "bucket": "B15",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/timeoutWith.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "connect",
+      "bucket": "B16",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/connect.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "share",
+      "bucket": "B16",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/share.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "shareReplay",
+      "bucket": "B16",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/shareReplay.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "refCount",
+      "bucket": "B16",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/refCount.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "multicast",
+      "bucket": "B16",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/multicast.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "publish",
+      "bucket": "B16",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/publish.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "publishBehavior",
+      "bucket": "B16",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/publishBehavior.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "publishLast",
+      "bucket": "B16",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/publishLast.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "publishReplay",
+      "bucket": "B16",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/publishReplay.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "tap",
+      "bucket": "B17",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/tap.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "finalize",
+      "bucket": "B17",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/finalize.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "materialize",
+      "bucket": "B17",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/materialize.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "dematerialize",
+      "bucket": "B17",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/dematerialize.ts",
+      "status": "planned"
+    },
+    {
+      "operator": "ignoreElements",
+      "bucket": "B17",
+      "source": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/ignoreElements.ts",
+      "status": "planned"
+    }
+  ]
+}
